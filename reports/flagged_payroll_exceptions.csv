@@ -1,0 +1,106 @@
+employee_id,full_name,hospital_site,role_title,agreement_type,legacy_gross,new_gross,gross_variance,legacy_paye,new_paye,paye_variance,legacy_kiwisaver,new_kiwisaver,kiwisaver_variance,legacy_net,new_net,net_variance,test_status
+HNZ-100015,Sophie Kennedy-Barnett,Auckland City Hospital,Senior Medical Officer,MECA,9115.99,17932.5,8816.51,3990.84,5917.72,1926.88,911.6,1823.2,911.6,4213.55,10191.58,5978.03,DEF-004: Duplicate Pay-Run Record
+HNZ-100014,Lily MacPherson-Rush,Auckland City Hospital,Clinical Nurse Specialist,MECA,5765.09,11388.66,5623.57,1902.48,3758.26,1855.78,172.95,345.9,172.95,3689.66,7284.5,3594.84,DEF-004: Duplicate Pay-Run Record
+HNZ-100016,Lisa Peterson,Tauranga Hospital,Clinical Nurse Specialist,MECA,5535.91,10666.08,5130.17,2379.8,3519.8,1140.0,442.87,885.74,442.87,2713.24,6260.54,3547.3,DEF-004: Duplicate Pay-Run Record
+HNZ-100017,Kim Smith,Christchurch Hospital,HR & Payroll Advisor,IEA,3472.56,6945.12,3472.56,1145.94,2291.88,1145.94,208.35,416.7,208.35,2118.27,4236.54,2118.27,DEF-004: Duplicate Pay-Run Record
+HNZ-100013,Jessie Kennedy,Tauranga Hospital,ICT Systems Analyst,IEA,3269.24,6505.2,3235.96,1078.85,2146.72,1067.87,130.77,261.54,130.77,2059.62,4096.94,2037.32,DEF-004: Duplicate Pay-Run Record
+HNZ-100012,Glenda Jefferies-Gardiner,North Shore Hospital,HR & Payroll Advisor,IEA,2065.36,4104.8,2039.44,619.61,718.34,98.73,123.92,247.84,123.92,1321.83,3138.62,1816.79,DEF-004: Duplicate Pay-Run Record
+HNZ-100018,Reuben Shailer,Waikato Hospital,Healthcare Assistant,MECA,3076.47,5974.66,2898.19,1015.24,1792.4,777.16,307.65,615.3,307.65,1753.58,3566.96,1813.38,DEF-004: Duplicate Pay-Run Record
+HNZ-100008,Harrison Love-Gibson,Tauranga Hospital,Senior Medical Officer,MECA,12694.39,12327.95,-366.44,5601.12,4068.22,-1532.9,761.66,761.66,0.0,6331.61,7498.07,1166.46,DEF-001: MECA Night Penal Rate Error
+HNZ-100080,Todd Bell-Russell,Tauranga Hospital,Clinical Nurse Specialist,MECA,5359.4,5359.4,0.0,2300.37,1768.6,-531.77,214.38,214.38,0.0,2844.65,3376.42,531.77,DEF-003: Tax Code Conversion Drop
+HNZ-100053,Lisa Watkins,Waikato Hospital,Clinical Nurse Specialist,MECA,5709.34,5634.05,-75.29,2457.84,1859.24,-598.6,228.37,228.37,0.0,3023.13,3546.44,523.31,DEF-001: MECA Night Penal Rate Error
+HNZ-100040,Matthew Wheeler,Wellington Regional Hospital,Health Service Manager,IEA,4969.6,4969.6,0.0,2124.96,1639.97,-484.99,149.09,149.09,0.0,2695.55,3180.54,484.99,DEF-003: Tax Code Conversion Drop
+HNZ-100049,Jake Williams,Auckland City Hospital,Clinical Nurse Specialist,MECA,4831.42,4747.2,-84.22,2062.78,1566.58,-496.2,193.26,193.26,0.0,2575.38,2987.36,411.98,DEF-002: Holidays Act Leave Calculation
+HNZ-100081,James Banks,Waikato Hospital,HR & Payroll Advisor,IEA,4247.2,4247.2,0.0,1799.88,1401.58,-398.3,0.0,0.0,0.0,2447.32,2845.62,398.3,DEF-003: Tax Code Conversion Drop
+HNZ-100036,Jade Davis,Auckland City Hospital,Registered Nurse,MECA,4472.25,4411.95,-60.3,1901.15,1455.94,-445.21,0.0,0.0,0.0,2571.1,2956.01,384.91,DEF-001: MECA Night Penal Rate Error
+HNZ-100001,Graeme Middlemiss,Dunedin Hospital,Senior Medical Officer,MECA,5738.17,5406.45,-331.72,2470.82,1784.13,-686.69,172.15,172.15,0.0,3095.2,3450.17,354.97,DEF-001: MECA Night Penal Rate Error
+HNZ-100073,Denise Healy,Waikato Hospital,Clinical Nurse Specialist,MECA,5357.94,4931.2,-426.74,1768.12,1627.3,-140.82,160.74,160.74,0.0,3429.08,3143.16,-285.92,DEF-002: Holidays Act Leave Calculation
+HNZ-100057,Andrew Pratt,North Shore Hospital,Allied Health Clinician,MECA,3029.75,2935.63,-94.12,1252.03,880.69,-371.34,90.89,90.89,0.0,1686.83,1964.05,277.22,DEF-001: MECA Night Penal Rate Error
+HNZ-100072,Hayden Hyde,Middlemore Hospital,ICT Systems Analyst,IEA,3278.64,3266.56,-12.08,1364.03,1077.96,-286.07,131.15,131.15,0.0,1783.46,2057.45,273.99,DEF-002: Holidays Act Leave Calculation
+HNZ-100019,Stephanie Harris,Auckland City Hospital,Senior Medical Officer,MECA,8676.13,8283.69,-392.44,2863.12,2733.62,-129.5,260.28,260.28,0.0,5552.73,5289.79,-262.94,DEF-001: MECA Night Penal Rate Error
+HNZ-100084,Lorraine Webby,Wellington Regional Hospital,Healthcare Assistant,MECA,3040.28,3040.28,0.0,1256.77,1003.29,-253.48,91.21,91.21,0.0,1692.3,1945.78,253.48,DEF-003: Tax Code Conversion Drop
+HNZ-100082,Jamie Smith-Scott,Waikato Hospital,Allied Health Clinician,MECA,2883.61,2883.61,0.0,1099.76,865.08,-234.68,288.36,288.36,0.0,1495.49,1730.17,234.68,DEF-003: Tax Code Conversion Drop
+HNZ-100051,Alex Sullivan,Wellington Regional Hospital,Senior Medical Officer,MECA,5406.47,5119.8,-286.67,1784.14,1689.53,-94.61,162.19,162.19,0.0,3460.14,3268.08,-192.06,DEF-002: Holidays Act Leave Calculation
+HNZ-100007,Morgan MacDonald,Christchurch Hospital,ICT Systems Analyst,IEA,2426.28,2426.28,0.0,907.68,727.88,-179.8,242.63,242.63,0.0,1275.97,1455.77,179.8,DEF-003: Tax Code Conversion Drop
+HNZ-100061,Susan Martin,Dunedin Hospital,Healthcare Assistant,MECA,2269.43,2247.33,-22.1,841.8,674.2,-167.6,136.17,136.17,0.0,1291.46,1436.96,145.5,DEF-001: MECA Night Penal Rate Error
+HNZ-100027,Ruth Forsyth,North Shore Hospital,Allied Health Clinician,MECA,4490.58,4285.3,-205.28,1481.89,1414.15,-67.74,179.62,179.62,0.0,2829.07,2691.53,-137.54,DEF-001: MECA Night Penal Rate Error
+HNZ-100034,William Cunningham,North Shore Hospital,Clinical Nurse Specialist,MECA,5967.41,5763.1,-204.31,1969.25,1901.82,-67.43,238.7,238.7,0.0,3759.46,3622.58,-136.88,DEF-001: MECA Night Penal Rate Error
+HNZ-100050,Melissa Stace,Auckland City Hospital,Clinical Nurse Specialist,MECA,5077.06,4879.66,-197.4,1675.43,1610.29,-65.14,152.31,152.31,0.0,3249.32,3117.06,-132.26,DEF-002: Holidays Act Leave Calculation
+HNZ-100026,Adam Moore-Funnell,Wellington Regional Hospital,Healthcare Assistant,MECA,2443.4,2371.38,-72.02,914.87,711.41,-203.46,97.74,97.74,0.0,1430.79,1562.23,131.44,DEF-001: MECA Night Penal Rate Error
+HNZ-100030,Samantha Freeman,Middlemore Hospital,Allied Health Clinician,MECA,2441.54,2257.92,-183.62,732.46,677.38,-55.08,0.0,0.0,0.0,1709.08,1580.54,-128.54,DEF-002: Holidays Act Leave Calculation
+HNZ-100085,Grace McLean,North Shore Hospital,HR & Payroll Advisor,IEA,1811.2,1811.2,0.0,422.94,316.96,-105.98,181.12,181.12,0.0,1207.14,1313.12,105.98,DEF-003: Tax Code Conversion Drop
+HNZ-100033,Emily Blick,Tauranga Hospital,Registered Nurse,MECA,5154.79,5009.23,-145.56,1701.08,1653.05,-48.03,206.19,206.19,0.0,3247.52,3149.99,-97.53,DEF-001: MECA Night Penal Rate Error
+HNZ-100028,Tanya Carter,Waikato Hospital,Senior Medical Officer,MECA,9868.93,9732.81,-136.12,3256.75,3211.83,-44.92,296.07,296.07,0.0,6316.11,6224.91,-91.2,DEF-001: MECA Night Penal Rate Error
+HNZ-100035,Tracey Robson,Wellington Regional Hospital,Healthcare Assistant,MECA,2570.49,2445.7,-124.79,771.15,733.71,-37.44,77.11,77.11,0.0,1722.23,1634.88,-87.35,DEF-001: MECA Night Penal Rate Error
+HNZ-100066,John Webb-Burton,Tauranga Hospital,Allied Health Clinician,MECA,3164.4,3034.48,-129.92,1044.25,1001.38,-42.87,94.93,94.93,0.0,2025.22,1938.17,-87.05,DEF-002: Holidays Act Leave Calculation
+HNZ-100023,Ella Jamieson,Christchurch Hospital,Registered Nurse,MECA,3592.71,3463.5,-129.21,1185.59,1142.96,-42.63,215.56,215.56,0.0,2191.56,2104.98,-86.58,DEF-001: MECA Night Penal Rate Error
+HNZ-100075,Lucas Hay-Stewart,Christchurch Hospital,Allied Health Clinician,MECA,3966.25,3849.35,-116.9,1308.86,1270.29,-38.57,0.0,0.0,0.0,2657.39,2579.06,-78.33,DEF-001: MECA Night Penal Rate Error
+HNZ-100068,Ryan Jefferies-Mason,Middlemore Hospital,Clinical Nurse Specialist,MECA,5491.95,5375.95,-116.0,1812.34,1774.06,-38.28,219.68,219.68,0.0,3459.93,3382.21,-77.72,DEF-001: MECA Night Penal Rate Error
+HNZ-100042,Michelle Stevenson,Christchurch Hospital,Midwife,MECA,4004.61,3890.78,-113.83,1321.52,1283.96,-37.56,320.37,320.37,0.0,2362.72,2286.45,-76.27,DEF-001: MECA Night Penal Rate Error
+HNZ-100056,Liam Anderson,North Shore Hospital,Midwife,MECA,4806.75,4693.65,-113.1,1586.23,1548.9,-37.33,288.4,288.4,0.0,2932.12,2856.35,-75.77,DEF-001: MECA Night Penal Rate Error
+HNZ-100046,Tony North,Auckland City Hospital,Allied Health Clinician,MECA,2490.53,2392.69,-97.84,747.16,717.81,-29.35,149.43,149.43,0.0,1593.94,1525.45,-68.49,DEF-001: MECA Night Penal Rate Error
+HNZ-100076,Blair Coleman-Mitchell,Auckland City Hospital,Allied Health Clinician,MECA,4668.0,4569.91,-98.09,1540.44,1508.07,-32.37,140.04,140.04,0.0,2987.52,2921.8,-65.72,DEF-001: MECA Night Penal Rate Error
+HNZ-100022,Olivia Way,Auckland City Hospital,Midwife,MECA,3723.25,3626.1,-97.15,1228.67,1196.61,-32.06,148.93,148.93,0.0,2345.65,2280.56,-65.09,DEF-001: MECA Night Penal Rate Error
+HNZ-100071,William Clarke,Waikato Hospital,Allied Health Clinician,MECA,4107.99,4014.18,-93.81,1355.64,1324.68,-30.96,123.24,123.24,0.0,2629.11,2566.26,-62.85,DEF-001: MECA Night Penal Rate Error
+HNZ-100005,Aaron Williams,Dunedin Hospital,Healthcare Assistant,MECA,2471.6,2382.47,-89.13,741.48,714.74,-26.74,197.73,197.73,0.0,1532.39,1470.0,-62.39,DEF-001: MECA Night Penal Rate Error
+HNZ-100054,Mark Wood,Middlemore Hospital,Clinical Nurse Specialist,MECA,3019.73,2977.37,-42.36,996.51,893.21,-103.3,120.79,120.79,0.0,1902.43,1963.37,60.94,DEF-001: MECA Night Penal Rate Error
+HNZ-100065,Waimarie McPherson,Christchurch Hospital,Healthcare Assistant,MECA,2546.18,2467.84,-78.34,763.85,740.35,-23.5,76.39,76.39,0.0,1705.94,1651.1,-54.84,DEF-001: MECA Night Penal Rate Error
+HNZ-100043,Natasha Baird,Middlemore Hospital,Clinical Nurse Specialist,MECA,5337.78,5272.97,-64.81,1761.47,1740.08,-21.39,160.13,160.13,0.0,3416.18,3372.76,-43.42,DEF-001: MECA Night Penal Rate Error
+HNZ-100045,Sophie Fletcher-Thompson,Christchurch Hospital,Registered Nurse,MECA,5626.52,5564.12,-62.4,1856.75,1836.16,-20.59,168.8,168.8,0.0,3600.97,3559.16,-41.81,DEF-002: Holidays Act Leave Calculation
+HNZ-100063,Sienna Gill,North Shore Hospital,Midwife,MECA,4433.3,4373.39,-59.91,1462.99,1443.22,-19.77,177.33,177.33,0.0,2792.98,2752.84,-40.14,DEF-001: MECA Night Penal Rate Error
+HNZ-100078,Michael Mitchell,Auckland City Hospital,Registered Nurse,MECA,3381.9,3329.28,-52.62,1116.03,1098.66,-17.37,101.46,101.46,0.0,2164.41,2129.16,-35.25,DEF-001: MECA Night Penal Rate Error
+HNZ-100064,Hamish Allen,Waikato Hospital,Registered Nurse,MECA,4368.49,4317.59,-50.9,1441.6,1424.8,-16.8,131.05,131.05,0.0,2795.84,2761.74,-34.1,DEF-001: MECA Night Penal Rate Error
+HNZ-100031,Samuel Oliver,Middlemore Hospital,Allied Health Clinician,MECA,2686.42,2644.78,-41.64,805.93,793.43,-12.5,0.0,0.0,0.0,1880.49,1851.35,-29.14,DEF-001: MECA Night Penal Rate Error
+HNZ-100069,Stephen Freeth,Middlemore Hospital,Registered Nurse,MECA,2696.67,2657.68,-38.99,809.0,797.3,-11.7,107.87,107.87,0.0,1779.8,1752.51,-27.29,DEF-001: MECA Night Penal Rate Error
+HNZ-100047,Georgina Williamson-Dawick,Christchurch Hospital,Healthcare Assistant,MECA,2967.2,2930.29,-36.91,890.16,879.09,-11.07,0.0,0.0,0.0,2077.04,2051.2,-25.84,DEF-001: MECA Night Penal Rate Error
+HNZ-100029,Karen Fulton,Dunedin Hospital,Allied Health Clinician,MECA,3058.99,3021.15,-37.84,1009.47,996.98,-12.49,122.36,122.36,0.0,1927.16,1901.81,-25.35,DEF-001: MECA Night Penal Rate Error
+HNZ-100032,Jeffrey McIntyre,North Shore Hospital,Registered Nurse,MECA,2562.38,2528.59,-33.79,768.71,758.58,-10.13,76.87,76.87,0.0,1716.8,1693.14,-23.66,DEF-001: MECA Night Penal Rate Error
+HNZ-100010,Paul Thompson,Auckland City Hospital,Health Service Manager,IEA,4835.39,4801.68,-33.71,1595.68,1584.55,-11.13,193.42,193.42,0.0,3046.29,3023.71,-22.58,DEF-002: Holidays Act Leave Calculation
+HNZ-100067,Kevin Barnett,Auckland City Hospital,HR & Payroll Advisor,IEA,3519.01,3485.6,-33.41,1161.27,1150.25,-11.02,105.57,105.57,0.0,2252.17,2229.78,-22.39,DEF-002: Holidays Act Leave Calculation
+HNZ-100009,Wikitoria Lee,Middlemore Hospital,HR & Payroll Advisor,IEA,3581.03,3559.68,-21.35,1181.74,1174.69,-7.05,143.24,143.24,0.0,2256.05,2241.75,-14.3,DEF-002: Holidays Act Leave Calculation
+HNZ-100044,Diane Forrest,Middlemore Hospital,HR & Payroll Advisor,IEA,3827.69,3814.4,-13.29,1263.14,1258.75,-4.39,153.11,153.11,0.0,2411.44,2402.54,-8.9,DEF-002: Holidays Act Leave Calculation
+HNZ-101495,Manaia McEwen,North Shore Hospital,Health Service Manager,IEA,3465.3,3465.3,0.0,1143.55,1143.55,0.0,277.22,277.08,-0.14,2044.53,2044.67,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101496,Lisa Spencer,Tauranga Hospital,Clinical Nurse Specialist,MECA,5680.85,5680.85,0.0,1874.68,1874.68,0.0,170.43,170.29,-0.14,3635.74,3635.88,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101497,Kimberley Hook-Hook,North Shore Hospital,Midwife,MECA,3331.17,3331.17,0.0,1099.29,1099.29,0.0,199.87,199.73,-0.14,2032.01,2032.15,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101498,Craig Perry,Auckland City Hospital,ICT Systems Analyst,IEA,2676.48,2676.48,0.0,802.94,802.94,0.0,267.65,267.51,-0.14,1605.89,1606.03,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101499,Phillip Davis-McKay,Tauranga Hospital,HR & Payroll Advisor,IEA,2000.88,2000.88,0.0,350.15,350.15,0.0,60.03,59.89,-0.14,1590.7,1590.84,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101502,Jason Matthews,Auckland City Hospital,Clinical Nurse Specialist,MECA,3283.38,3283.38,0.0,1083.52,1083.52,0.0,98.5,98.36,-0.14,2101.36,2101.5,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101503,Elizabeth Morgan,Middlemore Hospital,Clinical Nurse Specialist,MECA,4477.67,4477.67,0.0,1477.63,1477.63,0.0,134.33,134.19,-0.14,2865.71,2865.85,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101504,Nicola Smith-Marshall,North Shore Hospital,Midwife,MECA,2564.04,2564.04,0.0,965.54,965.54,0.0,102.56,102.42,-0.14,1495.94,1496.08,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101505,Gordon McPherson,North Shore Hospital,Clinical Nurse Specialist,MECA,6542.25,6542.25,0.0,2832.65,2832.65,0.0,196.27,196.13,-0.14,3513.33,3513.47,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101506,Emma Jones,Waikato Hospital,Healthcare Assistant,MECA,2702.22,2702.22,0.0,810.67,810.67,0.0,162.13,161.99,-0.14,1729.42,1729.56,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101507,Hannah Smart,Middlemore Hospital,Health Service Manager,IEA,3901.2,3901.2,0.0,1287.4,1287.4,0.0,312.1,311.96,-0.14,2301.7,2301.84,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101508,Rebecca Mercer,Wellington Regional Hospital,Senior Medical Officer,MECA,10237.21,10237.21,0.0,3378.28,3378.28,0.0,409.49,409.35,-0.14,6449.44,6449.58,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101510,Graeme Thomas,Middlemore Hospital,Clinical Nurse Specialist,MECA,2759.4,2759.4,0.0,827.82,827.82,0.0,82.78,82.64,-0.14,1848.8,1848.94,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101512,Ella Doyle,Christchurch Hospital,Midwife,MECA,4918.29,4918.29,0.0,1623.04,1623.04,0.0,147.55,147.41,-0.14,3147.7,3147.84,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101513,Oliver Stewart,Middlemore Hospital,Senior Medical Officer,MECA,8318.36,8318.36,0.0,2745.06,2745.06,0.0,249.55,249.41,-0.14,5323.75,5323.89,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101515,Nicholas Thompson-Smith,Auckland City Hospital,HR & Payroll Advisor,IEA,3883.84,3883.84,0.0,1281.67,1281.67,0.0,310.71,310.57,-0.14,2291.46,2291.6,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101516,Joseph Francis,Middlemore Hospital,ICT Systems Analyst,IEA,4460.0,4460.0,0.0,1895.64,1895.64,0.0,133.8,133.66,-0.14,2430.56,2430.7,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101517,Troy Woolley-Berry,Dunedin Hospital,Registered Nurse,MECA,4589.86,4589.86,0.0,1514.65,1514.65,0.0,137.7,137.56,-0.14,2937.51,2937.65,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101519,Katherine Hanson,Christchurch Hospital,ICT Systems Analyst,IEA,4167.2,4167.2,0.0,1375.18,1375.18,0.0,416.72,416.58,-0.14,2375.3,2375.44,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101520,Martin Mason,Tauranga Hospital,HR & Payroll Advisor,IEA,3425.04,3425.04,0.0,1130.26,1130.26,0.0,102.75,102.61,-0.14,2192.03,2192.17,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101522,Jason Jackson,Auckland City Hospital,Senior Medical Officer,MECA,7609.37,7609.37,0.0,2511.09,2511.09,0.0,608.75,608.61,-0.14,4489.53,4489.67,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101524,Andrea Turner,Christchurch Hospital,HR & Payroll Advisor,IEA,2711.24,2711.24,0.0,813.37,813.37,0.0,108.45,108.31,-0.14,1789.42,1789.56,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101526,Barry Reid-Forbes,Waikato Hospital,Health Service Manager,IEA,3702.6,3702.6,0.0,1221.86,1221.86,0.0,148.1,147.96,-0.14,2332.64,2332.78,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101527,Andrew Ireland-Neal,Tauranga Hospital,Health Service Manager,IEA,3613.68,3613.68,0.0,1192.51,1192.51,0.0,108.41,108.27,-0.14,2312.76,2312.9,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101529,Karl Burgess-Faulkner,Tauranga Hospital,Allied Health Clinician,MECA,5051.43,5051.43,0.0,1666.97,1666.97,0.0,202.06,201.92,-0.14,3182.4,3182.54,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101530,Joshua Cole,Waikato Hospital,Allied Health Clinician,MECA,3081.27,3081.27,0.0,1016.82,1016.82,0.0,92.44,92.3,-0.14,1972.01,1972.15,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101531,Sarah Brown,Wellington Regional Hospital,ICT Systems Analyst,IEA,4116.8,4116.8,0.0,1741.2,1741.2,0.0,164.67,164.53,-0.14,2210.93,2211.07,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101532,Christopher Harris,Dunedin Hospital,Clinical Nurse Specialist,MECA,3171.94,3171.94,0.0,1316.01,1316.01,0.0,95.16,95.02,-0.14,1760.77,1760.91,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101533,Roger Ritchie-Burgess,North Shore Hospital,Registered Nurse,MECA,3130.29,3130.29,0.0,1033.0,1033.0,0.0,125.21,125.07,-0.14,1972.08,1972.22,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101534,Mareikura Ford-Moran,North Shore Hospital,Health Service Manager,IEA,3283.8,3283.8,0.0,1083.65,1083.65,0.0,262.7,262.56,-0.14,1937.45,1937.59,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101535,Lucia Berry-Gibson,Dunedin Hospital,Midwife,MECA,4353.79,4353.79,0.0,1436.75,1436.75,0.0,130.61,130.47,-0.14,2786.43,2786.57,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101537,Amanda Smith,Middlemore Hospital,Healthcare Assistant,MECA,2855.73,2855.73,0.0,856.72,856.72,0.0,85.67,85.53,-0.14,1913.34,1913.48,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101538,Oliver Nash-Waller,Waikato Hospital,Health Service Manager,IEA,5042.65,5042.65,0.0,1664.07,1664.07,0.0,504.26,504.12,-0.14,2874.32,2874.46,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101539,Samuel Anderson,Dunedin Hospital,Allied Health Clinician,MECA,3799.11,3799.11,0.0,1253.71,1253.71,0.0,151.96,151.82,-0.14,2393.44,2393.58,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101540,Jack Smith,Waikato Hospital,Healthcare Assistant,MECA,1504.92,1504.92,0.0,263.36,263.36,0.0,60.2,60.06,-0.14,1181.36,1181.5,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101541,Samuel Armstrong,Tauranga Hospital,Senior Medical Officer,MECA,7795.43,7795.43,0.0,2572.49,2572.49,0.0,311.82,311.68,-0.14,4911.12,4911.26,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101542,Eden Gore,Dunedin Hospital,Midwife,MECA,4519.5,4519.5,0.0,1491.44,1491.44,0.0,135.59,135.45,-0.14,2892.47,2892.61,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101543,Cody Cameron,Christchurch Hospital,Senior Medical Officer,MECA,9557.56,9557.56,0.0,3153.99,3153.99,0.0,286.73,286.59,-0.14,6116.84,6116.98,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101544,Georgia Laing-Evans,Tauranga Hospital,Allied Health Clinician,MECA,3041.93,3041.93,0.0,1003.84,1003.84,0.0,182.52,182.38,-0.14,1855.57,1855.71,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101545,John Harrison,Auckland City Hospital,Registered Nurse,MECA,3966.41,3966.41,0.0,1308.92,1308.92,0.0,158.66,158.52,-0.14,2498.83,2498.97,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101546,James Jackson,Wellington Regional Hospital,Health Service Manager,IEA,6167.84,6167.84,0.0,2035.39,2035.39,0.0,185.04,184.9,-0.14,3947.41,3947.55,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101547,Logan Robson,Wellington Regional Hospital,Health Service Manager,IEA,4541.38,4541.38,0.0,1498.66,1498.66,0.0,181.66,181.52,-0.14,2861.06,2861.2,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101548,Richard Marfell,Tauranga Hospital,Registered Nurse,MECA,3885.55,3885.55,0.0,1282.23,1282.23,0.0,388.56,388.42,-0.14,2214.76,2214.9,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101549,Richard Taylor,Middlemore Hospital,HR & Payroll Advisor,IEA,3345.84,3345.84,0.0,1104.13,1104.13,0.0,200.75,200.61,-0.14,2040.96,2041.1,0.14,DEF-005: KiwiSaver Rounding Drift
+HNZ-101550,Marion Furness-Morrison,North Shore Hospital,Healthcare Assistant,MECA,2348.14,2348.14,0.0,704.44,704.44,0.0,140.89,140.75,-0.14,1502.81,1502.95,0.14,DEF-005: KiwiSaver Rounding Drift
