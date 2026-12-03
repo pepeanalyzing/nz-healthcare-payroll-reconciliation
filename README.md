@@ -5,7 +5,7 @@ A synthetic parallel pay-run QA suite for **1,526** active/on-leave hospital sta
 * **Run 01 (Defect Identification):** Five seeded defects—simulated MECA night penal rates, simplified Holidays Act 2003 annual leave, IRD student loan tax codes, duplicate ETL pay-run records, and 2026 KiwiSaver deductions—detected via source-based SQL rule tests and multi-label reconciliation (**107 staff affected**, **137 defect instances**, **25 overlapping**, **6/6 exact employee ID-set matches**). **Recommendation: Conditional Hold.**
 * **Run 02 (Post-Remediation Regression):** Source-table recalculated clean target pay run (remediated rules, verified by SQL tests) reconciled **1,526 / 1,526 (100.00%)** with zero defects, zero ghost/missing/NULL anomalies, and **9/9 automated `pytest` tests passing** (including negative fault-injection tests). **Recommendation: Eligible for Business Sign-Off.**
 
-Includes a formal [Test Plan \& Requirements Traceability Matrix](https://www.google.com/search?q=test_plan_rtm.md) ([PDF version](https://www.google.com/search?q=PayrollMigrationTestPlanRTM.pdf)), a 4-tab Excel exception workbook, an interactive HTML UAT sign-off dashboard, and a `pytest` regression suite.
+Includes a formal [Test Plan \& Requirements Traceability Matrix](test_plan_rtm.md) ([PDF version](PayrollMigrationTestPlanRTM.pdf)), a 4-tab Excel exception workbook, an interactive HTML UAT sign-off dashboard, and a `pytest` regression suite.
 
 **Tech Stack:** Python · SQL · SQLite · pytest · Excel (openpyxl) · Interactive HTML Dashboard (Chart.js)
 
