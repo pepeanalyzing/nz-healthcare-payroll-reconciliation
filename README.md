@@ -59,7 +59,7 @@ nz-healthcare-payroll-reconciliation/
 │   ├── 04_parallel_payrun_reconciliation.sql    # v1.0 first-match reconciliation (superseded — see TOOL-001)
 │   └── 05_multilabel_reconciliation.sql         # v1.2 multi-label reconciliation with DEF-006 & NULL guards
 ├── scripts/
-│   ├── generate_payroll_data.py                 # Generates Run 01 (seeded defects) & independent Run 02
+│   ├── generate_payroll_data.py                 # Generates Run 01 (seeded defects) & source-recalculated Run 02
 │   ├── init_db.py                               # Loads CSVs into SQLite using sql/01_schema.sql
 │   ├── run_sql_tests.py                         # Runs Run 01 & Run 02, exports CSVs, enforces ID-set equality
 │   └── build_reports.py                         # Generates 4-tab Excel workbook & HTML sign-off dashboard
