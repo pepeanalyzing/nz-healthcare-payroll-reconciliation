@@ -44,8 +44,18 @@ ROLES = [
 
 TAX_CODES = ["M", "M SL", "S", "SH"]
 TAX_WEIGHTS = [0.68, 0.22, 0.07, 0.03]
-KIWISAVER_RATES = [0.00, 0.03, 0.04, 0.06, 0.08, 0.10]
-KS_WEIGHTS = [0.12, 0.45, 0.20, 0.12, 0.06, 0.05]
+
+# Effective 1 April 2026 (IRD): 3.5% default; 3.0% via approved temporary rate reduction
+KIWISAVER_OPTIONS = [
+    (0.00,  "Non-Contributing"),
+    (0.035, "Default (3.5%)"),
+    (0.03,  "Temporary Rate Reduction (3%)"),
+    (0.04,  "Voluntary (4%)"),
+    (0.06,  "Voluntary (6%)"),
+    (0.08,  "Voluntary (8%)"),
+    (0.10,  "Voluntary (10%)"),
+]
+KS_WEIGHTS = [0.12, 0.38, 0.07, 0.20, 0.12, 0.06, 0.05]
 
 
 def generate_employees() -> pd.DataFrame:
@@ -60,6 +70,10 @@ def generate_employees() -> pd.DataFrame:
         uplift = random.uniform(0.98, 1.18) if agreement == "MECA" else random.uniform(0.99, 1.04)
         awe_52wk = round(owp * uplift, 2)
 
+        tax_code = random.choices(TAX_CODES, weights=TAX_WEIGHTS, k=1)[0]
+        ks_rate, ks_rate_type = random.choices(KIWISAVER_OPTIONS, weights=KS_WEIGHTS, k=1)[0]
+        status = random.choices(["Active", "On Leave", "Terminated"], weights=[0.93, 0.05, 0.02], k=1)[0]
+
         records.append({
             "employee_id": emp_id,
             "full_name": fake.name(),
@@ -68,11 +82,12 @@ def generate_employees() -> pd.DataFrame:
             "agreement_type": agreement,
             "fte": fte,
             "base_hourly_rate": base_rate,
-            "tax_code": random.choices(TAX_CODES, weights=TAX_WEIGHTS, k=1)[0],
-            "kiwisaver_rate": random.choices(KIWISAVER_RATES, weights=KS_WEIGHTS, k=1)[0],
+            "tax_code": tax_code,
+            "kiwisaver_rate": ks_rate,
+            "kiwisaver_rate_type": ks_rate_type,
             "avg_weekly_earnings_52wk": awe_52wk,
             "ordinary_weekly_pay": owp,
-            "status": random.choices(["Active", "On Leave", "Terminated"], weights=[0.93, 0.05, 0.02], k=1)[0],
+            "status": status,
         })
     return pd.DataFrame(records)
 
@@ -116,7 +131,7 @@ def generate_timesheets(emp_df: pd.DataFrame) -> pd.DataFrame:
 
 
 def calculate_paye(gross: float, tax_code: str) -> float:
-    # Simplified NZ progressive PAYE + Student Loan (12% over fortnightly threshold $928)
+    # Simulated PAYE deduction (band-based approximation) + Student Loan (12% over fortnightly threshold $928)
     annualized = gross * 26
     if annualized <= 15600:
         tax = gross * 0.105
@@ -132,7 +147,8 @@ def calculate_paye(gross: float, tax_code: str) -> float:
     return round(tax, 2)
 
 
-def build_legacy_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFrame:
+def _compute_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame, id_offset: int) -> pd.DataFrame:
+    """Computes fortnightly pay independently from employee_master and timesheet_logs."""
     merged = ts_df.merge(emp_df, on="employee_id", how="inner")
     rows = []
 
@@ -140,7 +156,7 @@ def build_legacy_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFr
         rate = r.base_hourly_rate
         reg_pay = round(r.regular_hours * rate, 2)
 
-        # MECA penal rates: Night = 1.25x, Weekend = 1.50x, OT = 1.50x
+        # Simulated MECA penal rates: Night = 1.25x, Weekend = 1.50x, OT = 1.50x
         night_mult = 1.25 if r.agreement_type == "MECA" else 1.00
         wknd_mult = 1.50 if r.agreement_type == "MECA" else 1.00
         penal_ot = round(
@@ -152,7 +168,7 @@ def build_legacy_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFr
 
         allowance = round(r.on_call_allowances * 45.00, 2)
 
-        # Holidays Act 2003: Pay annual leave at GREATER of Ordinary Weekly Pay vs 52-wk AWE
+        # Simplified Holidays Act 2003 annual holiday pay: MAX(OWP, 52-week AWE)
         weekly_hours = 40.0 * r.fte
         effective_weekly_leave_rate = max(r.ordinary_weekly_pay, r.avg_weekly_earnings_52wk)
         leave_hourly_rate = (effective_weekly_leave_rate / weekly_hours) if weekly_hours > 0 else rate
@@ -164,7 +180,7 @@ def build_legacy_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFr
         net = round(gross - paye - ks, 2)
 
         rows.append({
-            "pay_run_id": 70000 + idx,
+            "pay_run_id": id_offset + idx,
             "employee_id": r.employee_id,
             "pay_period_end": PAY_PERIOD_END,
             "tax_code": r.tax_code,
@@ -180,13 +196,22 @@ def build_legacy_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFr
     return pd.DataFrame(rows)
 
 
+def build_legacy_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFrame:
+    return _compute_pay_run(emp_df, ts_df, id_offset=70000)
+
+
+def build_clean_target_pay_run(emp_df: pd.DataFrame, ts_df: pd.DataFrame) -> pd.DataFrame:
+    """Run 02: Independently calculates remediated target pay directly from source tables."""
+    return _compute_pay_run(emp_df, ts_df, id_offset=90000)
+
+
 def build_new_system_with_defects(emp_df: pd.DataFrame, ts_df: pd.DataFrame, legacy_df: pd.DataFrame) -> pd.DataFrame:
     new_df = legacy_df.copy()
     new_df["pay_run_id"] = range(80001, 80001 + len(new_df))
 
     full_ctx = new_df.merge(emp_df, on="employee_id").merge(ts_df, on=["employee_id", "pay_period_end"])
 
-    # DEFECT 1: MECA Night Penal Rate configured at 1.15x instead of 1.25x (38 employees)
+    # DEFECT 1: Simulated MECA Night Penal Rate configured at 1.15x instead of 1.25x (38 employees)
     night_candidates = full_ctx[(full_ctx["agreement_type"] == "MECA") & (full_ctx["night_penal_hours"] > 0)].index[:38]
     for idx in night_candidates:
         r = full_ctx.loc[idx]
@@ -213,7 +238,7 @@ def build_new_system_with_defects(emp_df: pd.DataFrame, ts_df: pd.DataFrame, leg
     sl_candidates = new_df[new_df["tax_code"] == "M SL"].index[:18]
     new_df.loc[sl_candidates, "tax_code"] = "M"
 
-    # DEFECT 5: KiwiSaver truncation bug causing >$0.05 variance (45 employees)
+    # DEFECT 5: KiwiSaver deduction variance of -$0.14 (45 employees)
     ks_candidates = full_ctx[full_ctx["kiwisaver_rate"] > 0].index[-45:]
     for idx in ks_candidates:
         new_df.loc[idx, "kiwisaver_employee"] = round(new_df.loc[idx, "kiwisaver_employee"] - 0.14, 2)
@@ -240,26 +265,32 @@ def main():
     emp_df = generate_employees()
     ts_df = generate_timesheets(emp_df)
     legacy_df = build_legacy_pay_run(emp_df, ts_df)
-    new_df = build_new_system_with_defects(emp_df, ts_df, legacy_df)
+    new_df_run01 = build_new_system_with_defects(emp_df, ts_df, legacy_df)
+    new_df_run02 = build_clean_target_pay_run(emp_df, ts_df)
 
     # Export CSVs for portfolio transparency & Excel reporting
     emp_df.to_csv(DATA_DIR / "employee_master.csv", index=False)
     ts_df.to_csv(DATA_DIR / "timesheet_logs.csv", index=False)
     legacy_df.to_csv(DATA_DIR / "legacy_pay_run.csv", index=False)
-    new_df.to_csv(DATA_DIR / "new_system_pay_run.csv", index=False)
+    new_df_run01.to_csv(DATA_DIR / "new_system_pay_run.csv", index=False)
+    new_df_run02.to_csv(DATA_DIR / "new_system_pay_run_run02.csv", index=False)
 
     # Load into SQLite database
     with sqlite3.connect(DB_PATH) as conn:
         emp_df.to_sql("employee_master", conn, if_exists="replace", index=False)
         ts_df.to_sql("timesheet_logs", conn, if_exists="replace", index=False)
         legacy_df.to_sql("legacy_pay_run", conn, if_exists="replace", index=False)
-        new_df.to_sql("new_system_pay_run", conn, if_exists="replace", index=False)
+        new_df_run01.to_sql("new_system_pay_run", conn, if_exists="replace", index=False)
+        new_df_run02.to_sql("new_system_pay_run_run02", conn, if_exists="replace", index=False)
 
-    print("Synthetic NZ Healthcare Payroll Data Generated Successfully:")
-    print(f"  - employee_master:    {len(emp_df):,} records")
-    print(f"  - timesheet_logs:     {len(ts_df):,} records")
-    print(f"  - legacy_pay_run:     {len(legacy_df):,} records")
-    print(f"  - new_system_pay_run: {len(new_df):,} records (includes 7 duplicate ETL records)")
+    print("Synthetic NZ Healthcare Payroll Data Generated Successfully (v1.2):")
+    print(f"  - employee_master:          {len(emp_df):,} records")
+    print(f"  - timesheet_logs:           {len(ts_df):,} records")
+    print(f"  - legacy_pay_run:           {len(legacy_df):,} records")
+    print(f"  - new_system_pay_run (R1):  {len(new_df_run01):,} records (includes 7 duplicate ETL records)")
+    print(f"  - new_system_pay_run_run02: {len(new_df_run02):,} records (clean post-remediation run)")
+    print("\nKiwiSaver Rate Breakdown (2026 Rules):")
+    print(emp_df["kiwisaver_rate_type"].value_counts().to_string())
 
 
 if __name__ == "__main__":
