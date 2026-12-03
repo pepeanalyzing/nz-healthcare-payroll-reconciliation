@@ -25,7 +25,7 @@ This plan defines how a legacy-to-target healthcare payroll migration is validat
 | Layer | Method | Purpose |
 | :--- | :--- | :--- |
 | Data integrity | SQL conversion checks on target output (`sql/02_data_integrity_checks.sql`) | Detect exact vs. conflicting duplicates (`DEF-004`), dropped tax codes (`DEF-003`), missing active staff (`DEF-006`), ghost/terminated target records (`DEF-007`), and `NULL` financial fields (`DQ-NULL`) |
-| Rule compliance | Independent SQL tests computing expected pay solely from source tables (`employee_master`, `timesheet_logs`) (`sql/03_compliance_and_meca_tests.sql`) | Confirm target compliance with statutory and simulated MECA rules with zero reliance on target or legacy pay values |
+| Rule compliance | Source-based SQL tests reconstructing expected MECA penal, Holidays Act leave, and KiwiSaver earnings from `employee_master` and `timesheet_logs` (with base/allowance components anchored to the deduplicated pay run in `TEST 2C`) (`sql/03_compliance_and_meca_tests.sql`) | Confirm target compliance with statutory and simulated MECA rules independently of legacy pay-run totals |
 | Parallel run | Multi-label legacy-vs-target reconciliation with independent per-defect flags and `LEFT JOIN` drop-off guard (`sql/05_multilabel_reconciliation.sql`) | Reconcile every employee; multi-label flagging ensures overlapping defects are all surfaced and `NULL` fields never pass as zero variance |
 | Cross-check & automation | Automated employee ID-set comparison (`scripts/run_sql_tests.py`) and 9-test `pytest` suite (`tests/test_payroll_suite.py`) | Verify exact employee ID-set agreement (`recon_ids == rule_ids`) with non-zero exit on mismatch, plus negative-case fault injection and Run 02 regression verification |
 
@@ -38,7 +38,7 @@ This plan defines how a legacy-to-target healthcare payroll migration is validat
 ## 3. Test Environment and Data
 
 * **Stack:** Python 3.12, pandas, SQLite, pytest, openpyxl, Chart.js HTML dashboard; fixed random seed (`2026`).
-* **Tables:** `employee_master`, `timesheet_logs`, `legacy_pay_run`, `new_system_pay_run` (Run 01), and `new_system_pay_run_run02` (Run 02, independently calculated from source tables with remediated rules—never copied from `legacy_pay_run`).
+* **Tables:** `employee_master`, `timesheet_logs`, `legacy_pay_run`, `new_system_pay_run` (Run 01), and `new_system_pay_run_run02` (Run 02, recalculated from source tables using remediated rules—not copied from `legacy_pay_run`—and verified against the SQL integrity and compliance tests).
 * **2026 KiwiSaver Distribution (1,550 staff):** Default 3.5% (`611`), Voluntary 4% (`320`), Non-Contributing 0% (`191`), Voluntary 6% (`166`), Voluntary 10% (`91`), Voluntary 8% (`87`), and Temporary Rate Reduction 3% (`84`), aligned with Inland Revenue's 1 April 2026 contribution rate change.
 
 ## 4. Entry, Exit & Defect Lifecycle Governance
@@ -74,7 +74,7 @@ Each defect raised during UAT is tracked through **Open → In Progress → Fixe
 | **R-02** | Simplified annual holiday pay comparison — MAX(OWP, 52-week AWE) | Holidays Act 2003, s 21 (simplified) | TC-02 (`sql/03` 2B), TC-07 (`sql/05`) | Expected value from master & leave hours | DEF-002 | High | Fail: 29 staff | Pass (0) |
 | **R-03** | Tax code, including student loan suffix (`M SL`), carried across unchanged | IRD tax code rules | TC-03 (`sql/02` 1B), TC-08 (`sql/05`) | Legacy vs. target field comparison | DEF-003 | Medium | Fail: 18 staff | Pass (0) |
 | **R-04** | Each active employee has exactly one target pay record (no exact/conflicting duplicates, drop-offs, or ghosts) | Payroll ETL control | TC-04 (`sql/02` 1A/1C/1D), TC-09 (`sql/05`) | Signature count, `LEFT JOIN` presence, roster check | DEF-004 / 006 / 007 | Critical | Fail: 7 dups (0 missing/ghost) | Pass (0) |
-| **R-05** | KiwiSaver employee deduction matches configured 2026 rate on independent eligible gross | KiwiSaver Act 2006 (1 Apr 2026 rates) | TC-05 (`sql/03` 2C), TC-10 (`sql/05`) | Rate × 100% source-calculated gross | DEF-005 | Low | Fail: 45 staff | Pass (0) |
+| **R-05** | KiwiSaver employee deduction matches configured 2026 rate on independent eligible gross | KiwiSaver Act 2006 (1 Apr 2026 rates) | TC-05 (`sql/03` 2C), TC-10 (`sql/05`) | Rate × source-reconstructed eligible gross (partially source-independent) | DEF-005 | Low | Fail: 45 staff | Pass (0) |
 | **R-06** | No `NULL` financial or tax fields in target pay run; gross-to-net reconciles within ±$0.05 | Data quality & migration criterion | TC-11 (`sql/02` 1E & `sql/05`) | Explicit `NULL` check & employee-level variance | DQ-NULL / All | High / Per defect | 1,419 pass, 107 fail (0 NULL) | 1,526 pass (100%) |
 | **R-07** | Reconciliation and rule tests match on exact employee ID sets, plus negative-case automation | QA governance | TC-12 (`run_sql_tests.py` & `pytest` PY-001–PY-009) | Exact ID-set equality + fault-injection tests | TOOL-001 | n/a | Pass (6/6 sets) | Pass (9/9 pytest) |
 
@@ -123,4 +123,4 @@ All **9 automated tests** (`tests/test_payroll_suite.py`, `PY-001`–`PY-009`) p
 ## 9. Sign-Off Recommendation
 
 * **Run 01 Status — Conditional Hold:** Do not release EFT files while `DEF-004` (Critical duplicates), `DEF-001`/`DEF-002` (High compliance), `DEF-003` (Medium tax code), and `DEF-005` (Low KiwiSaver) remain open.
-* **Run 02 Status — Eligible for Business Sign-Off:** Following remediation, the independently calculated Run 02 reconciled **1,526 / 1,526 (100.00%)** with zero defects, zero integrity anomalies, and **9/9 `pytest` checks passing**. Final release authorisation remains with the authorised Payroll Business Owner.
+* **Run 02 Status — Eligible for Business Sign-Off:** Following remediation, the source-recalculated Run 02 reconciled **1,526 / 1,526 (100.00%)** with zero defects, zero integrity anomalies, and **9/9 `pytest` checks passing**. Final release authorisation remains with the authorised Payroll Business Owner.
